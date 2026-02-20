@@ -1,0 +1,16 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "3001:3001"
+    environment:
+      MONGODB_URI: $MONGODB_URI
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3002:3000"
+    environment:
+      BACKEND_URL: http://backend:3001
+    depends_on:
+      - backend
